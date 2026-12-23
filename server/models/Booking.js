@@ -62,8 +62,8 @@ const bookingSchema = new mongoose.Schema(
   }
 );
 
-// CRITICAL: Prevents duplicate active bookings for the same room, date, and hour.
-// Cancelled bookings are excluded so the slot can be booked again.
+// Prevents duplicate active bookings for the same room, date, and hour while
+// allowing cancelled slots to be booked again.
 bookingSchema.index(
   { roomId: 1, date: 1, hour: 1 },
   {
@@ -73,7 +73,6 @@ bookingSchema.index(
   }
 );
 
-// Optimises organisation-scoped day queries and usage report aggregations.
 bookingSchema.index(
   { organisationId: 1, date: 1, status: 1 },
   { name: 'idx_org_date_status' }

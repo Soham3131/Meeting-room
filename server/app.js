@@ -35,7 +35,6 @@ function createApp() {
 
   app.use(express.json({ limit: '100kb' }));
 
-  // Mount the six required API endpoints
   app.use('/api/auth', authRoutes);
   app.use('/api/rooms', roomRoutes);
   app.use('/api/bookings', bookingRoutes);
